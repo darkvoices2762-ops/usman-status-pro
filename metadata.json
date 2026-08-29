@@ -1,0 +1,6 @@
+{
+  "name": "UsmanStatus Pro",
+  "description": "Professional WhatsApp Group Status Manager - Token-gated, session-based multi-user group status broadcasting platform with admin and user dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

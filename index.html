@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UsmanStatus Pro - Manage WhatsApp Group Statuses Like a Pro</title>
+  <meta name="description" content="Professional WhatsApp Group Status Manager. Token-Gated, Session-Based, Multi-User broadcasting." />
+  <meta property="og:title" content="UsmanStatus Pro" />
+  <meta property="og:description" content="Manage WhatsApp Group Statuses Like a Pro." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              dark: '#0f0e26',
+            },
+            accent: {
+              blue: '#4f46e5',
+              purple: '#7952f5',
+              glow: '#9065ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #05050a;
+      color: #e2e8f0;
+    }
+    .sleek-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.18) 0%, rgba(139, 92, 246, 0.08) 35%, transparent 70%);
+    }
+    .glass-card {
+      background: rgba(13, 14, 27, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .purple-gradient-bg {
+      background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #0f0a2a 100%);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="bg-[#05050a] text-slate-200 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient Glow Background Element -->
+  <div class="fixed inset-0 pointer-events-none sleek-glow z-0"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================== -->
+  <!-- VIEW A: LANDING PAGE -->
+  <!-- ========================================== -->
+  <div id="viewLanding" class="flex-grow flex flex-col relative z-10">
+    <!-- Navbar -->
+    <header class="w-full bg-[#070712]/80 backdrop-blur-xl border-b border-white/[0.08] sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('landing')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white border border-white/20">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span class="text-xl font-bold tracking-tight text-white">UsmanStatus <span class="text-indigo-400">Pro</span></span>
+        </div>
+
+        <!-- Center Nav Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#features" class="hover:text-indigo-400 transition-colors">Features</a>
+          <a href="#how-it-works" onclick="openModal('modalHowItWorks'); return false;" class="hover:text-indigo-400 transition-colors">How It Works</a>
+          <a href="#pricing" onclick="openModal('modalPricing'); return false;" class="hover:text-indigo-400 transition-colors">Pricing</a>
+          <a href="#docs" onclick="openModal('modalDocs'); return false;" class="hover:text-indigo-400 transition-colors">Docs</a>
+          <a href="#support" onclick="openModal('modalSupport'); return false;" class="hover:text-indigo-400 transition-colors">Support</a>
+        </nav>
+
+        <!-- Right: Dashboard Button -->
+        <div class="flex items-center gap-3">
+          <button id="navDashboardBtn" onclick="handleNavDashboardClick()" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] border border-indigo-400/30 transition-all hover:scale-[1.02] cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-24 w-full">
+      <!-- Pill Badge -->
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-950/40 text-indigo-300 text-xs font-medium tracking-wide shadow-[0_0_15px_rgba(99,102,241,0.15)] backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          <span>Token-Gated · Session-Based · Multi-User</span>
+        </div>
+      </div>
+
+      <!-- Hero Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h1 class="text-4xl sm:text-5xl md:text-[3.35rem] font-extrabold text-white tracking-tight leading-[1.15] mb-5">
+          Manage WhatsApp<br />
+          Group Statuses <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent drop-shadow-sm">Like a Pro</span>
+        </h1>
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          Post text, image, video, and audio group statuses to single groups, specific JIDs, or all groups — with daily reports sent straight to your DM.
+        </p>
+      </div>
+
+      <!-- 4 Feature Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14" id="features">
+        <!-- Card 1 -->
+        <div class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] p-6 shadow-lg hover:border-indigo-500/40 hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-indigo-500/20 transition-all">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Real Group Status</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Post as actual WhatsApp Group Status (not a regular message) with full media, color, and caption support.
+            </p>
+          </div>
+          <div class="w-10 h-1 bg-indigo-500/60 rounded-full mt-6"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] p-6 shadow-lg hover:border-indigo-500/40 hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-indigo-500/20 transition-all">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Broadcast to All Groups</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Send to every group you're in with one command. Exclude specific groups by JID. Supports media too.
+            </p>
+          </div>
+          <div class="w-10 h-1 bg-indigo-500/60 rounded-full mt-6"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] p-6 shadow-lg hover:border-indigo-500/40 hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-indigo-500/20 transition-all">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">18 Color Backgrounds</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Choose from named colors or enter any hex code for text status backgrounds. Dashboard lets you pick visually.
+            </p>
+          </div>
+          <div class="w-10 h-1 bg-indigo-500/60 rounded-full mt-6"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] p-6 shadow-lg hover:border-indigo-500/40 hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-indigo-500/20 transition-all">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Dashboard & Analytics</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Web dashboard for posting, group management, analytics, and session controls. Daily reports to your DM.
+            </p>
+          </div>
+          <div class="w-10 h-1 bg-indigo-500/60 rounded-full mt-6"></div>
+        </div>
+      </div>
+
+      <!-- Token Redemption Hero Card -->
+      <div class="rounded-3xl purple-gradient-bg p-6 sm:p-10 shadow-[0_0_50px_rgba(79,70,229,0.15)] relative overflow-hidden">
+        <!-- Background decorative ambient circles -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-purple-500/20 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left: 3D-styled Shield & Glass Layer Graphic -->
+          <div class="lg:col-span-5 flex justify-center items-center py-6">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <!-- Back Glass Layer -->
+              <div class="absolute w-52 h-52 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/20 transform -rotate-12 translate-x-4 -translate-y-4 shadow-2xl flex flex-col p-4 justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-indigo-400"></div>
+                  <div class="w-16 h-2 rounded bg-white/20"></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="w-full h-2 rounded bg-white/10"></div>
+                  <div class="w-3/4 h-2 rounded bg-white/10"></div>
+                </div>
+              </div>
+
+              <!-- Front Glass Layer with Keyhole Shield -->
+              <div class="absolute w-52 h-52 rounded-2xl bg-[#0e0f24]/80 backdrop-blur-xl border border-indigo-500/30 transform rotate-6 shadow-[0_0_40px_rgba(99,102,241,0.25)] flex items-center justify-center">
+                <div class="w-24 h-28 rounded-2xl bg-gradient-to-b from-indigo-600/30 to-purple-900/40 shadow-inner flex flex-col items-center justify-center text-indigo-400 border border-indigo-400/30">
+                  <svg class="w-12 h-12 drop-shadow-[0_0_12px_rgba(99,102,241,0.6)] text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <circle cx="12" cy="11" r="2" fill="currentColor"></circle>
+                    <path d="M12 13v3"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Dark Glass Form Card -->
+          <div class="lg:col-span-7">
+            <div class="bg-[#0b0c19]/90 backdrop-blur-2xl rounded-2xl p-7 sm:p-9 shadow-2xl border border-white/[0.12]">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">Enter Access Token</h2>
+              <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+                You need a valid access token from your admin to connect your WhatsApp account.
+              </p>
+
+              <!-- Form -->
+              <form id="tokenRedemptionForm" onsubmit="handleTokenRedeem(event)" class="space-y-5">
+                <div>
+                  <label for="accessTokenInput" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Access Token</label>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="accessTokenInput"
+                      name="accessToken"
+                      placeholder="Paste your access token here"
+                      required
+                      class="w-full px-4 py-3.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-white placeholder-slate-500 text-sm sm:text-base focus:bg-[#080916] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all font-mono shadow-inner"
+                    />
+                    <button type="button" onclick="pasteSampleToken()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-indigo-300 bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-500/30 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                      Try Sample
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Error Message Banner -->
+                <div id="tokenErrorBanner" class="hidden p-3.5 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs sm:text-sm flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-red-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span id="tokenErrorText">Invalid or expired access token.</span>
+                </div>
+
+                <!-- Helper text -->
+                <p class="text-xs text-slate-500">
+                  Token is provided by your administrator.<br />
+                  Each token can only be used once.
+                </p>
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  id="redeemBtn"
+                  class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold py-3.5 px-6 rounded-xl shadow-[0_0_25px_rgba(99,102,241,0.4)] border border-indigo-400/30 transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer hover:scale-[1.01]"
+                >
+                  <span>Redeem Token</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-[#040409] border-t border-white/[0.07] mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+          <!-- Col 1: Brand & Tagline -->
+          <div class="md:col-span-4 space-y-3">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('landing')">
+              <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-[0_0_10px_rgba(99,102,241,0.3)]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+              </div>
+              <span class="text-base font-bold text-white">UsmanStatus <span class="text-indigo-400">Pro</span></span>
+            </div>
+            <p class="text-slate-400 text-xs sm:text-sm max-w-xs">
+              Professional WhatsApp Group Status Manager
+            </p>
+          </div>
+
+          <!-- Col 2: Product -->
+          <div class="md:col-span-2">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Product</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+              <li><a href="#features" class="hover:text-indigo-400 transition-colors">Features</a></li>
+              <li><a href="#" onclick="openModal('modalHowItWorks'); return false;" class="hover:text-indigo-400 transition-colors">How It Works</a></li>
+              <li><a href="#" onclick="openModal('modalPricing'); return false;" class="hover:text-indigo-400 transition-colors">Pricing</a></li>
+              <li><a href="#" onclick="openModal('modalDocs'); return false;" class="hover:text-indigo-400 transition-colors">Docs</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Company -->
+          <div class="md:col-span-2">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Company</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+              <li><a href="#" onclick="openModal('modalAbout'); return false;" class="hover:text-indigo-400 transition-colors">About Us</a></li>
+              <li><a href="#" onclick="openModal('modalSupport'); return false;" class="hover:text-indigo-400 transition-colors">Contact</a></li>
+              <li><a href="#" onclick="openModal('modalPrivacy'); return false;" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+              <li><a href="#" onclick="openModal('modalTerms'); return false;" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Support -->
+          <div class="md:col-span-2">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Support</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+              <li><a href="#" onclick="openModal('modalDocs'); return false;" class="hover:text-indigo-400 transition-colors">Documentation</a></li>
+              <li><a href="#" onclick="openModal('modalGuides'); return false;" class="hover:text-indigo-400 transition-colors">Guides</a></li>
+              <li><a href="#" onclick="openModal('modalSupport'); return false;" class="hover:text-indigo-400 transition-colors">Contact Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Secure & Reliable Badge -->
+          <div class="md:col-span-2 flex flex-col items-start md:items-end justify-start">
+            <div class="flex items-start gap-2.5 text-left bg-[#090a16] border border-white/[0.08] rounded-xl p-3 max-w-[200px] shadow-sm">
+              <div class="w-7 h-7 rounded-lg bg-indigo-950 text-indigo-400 border border-indigo-500/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">Secure &amp; Reliable</p>
+                <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Your data is encrypted and never shared.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/[0.06] text-center text-xs text-slate-500">
+          © 2026 UsmanStatus Pro. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- VIEW B: ADMIN DASHBOARD -->
+  <!-- ========================================== -->
+  <div id="viewAdmin" class="hidden flex-grow flex min-h-screen bg-[#05050A]">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#090a16] text-slate-300 flex flex-col shrink-0 border-r border-white/[0.08]">
+      <!-- Admin Header -->
+      <div class="h-20 px-6 flex items-center gap-3 border-b border-white/[0.08] bg-[#060710]">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold shadow-[0_0_15px_rgba(99,102,241,0.4)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-white leading-none">Admin Console</h2>
+          <span class="text-[11px] text-indigo-400 font-mono">UsmanStatus Pro</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1 flex-grow text-sm">
+        <button onclick="setAdminTab('tokens')" id="adminTabTokensBtn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 font-medium transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>Token Management</span>
+        </button>
+        <button onclick="setAdminTab('logs')" id="adminTabLogsBtn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-white/[0.05] hover:text-white font-medium transition-all cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>System Audit Logs</span>
+        </button>
+        <button onclick="setAdminTab('settings')" id="adminTabSettingsBtn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-white/[0.05] hover:text-white font-medium transition-all cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Admin Credentials</span>
+        </button>
+      </nav>
+
+      <!-- Bottom User & Exit -->
+      <div class="p-4 border-t border-white/[0.08] space-y-2">
+        <button onclick="navigateTo('landing')" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 bg-white/[0.05] hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+          <span>Preview Landing Page</span>
+        </button>
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-red-400 bg-red-950/30 hover:bg-red-900/50 border border-red-500/20 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Log Out Admin</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Body -->
+    <div class="flex-grow flex flex-col overflow-y-auto">
+      <!-- Admin Topbar -->
+      <header class="h-20 bg-[#070814]/90 backdrop-blur-xl border-b border-white/[0.08] px-8 flex items-center justify-between">
+        <div>
+          <h1 id="adminViewTitle" class="text-xl font-bold text-white tracking-tight">Token Management</h1>
+          <p class="text-xs text-slate-400">Manage client access tokens, track sessions, and issue new licenses.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openModal('modalNewToken')" class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] border border-indigo-400/30 transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Generate New Token</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Admin Main View Containers -->
+      <main class="p-8 space-y-6 max-w-7xl w-full">
+        <!-- Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-[#0c0d1a]/90 backdrop-blur-xl p-5 rounded-2xl border border-white/[0.08] shadow-lg">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Total Tokens</span>
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect></svg>
+              </div>
+            </div>
+            <div id="statTotalTokens" class="text-3xl font-extrabold text-white">0</div>
+          </div>
+
+          <div class="bg-[#0c0d1a]/90 backdrop-blur-xl p-5 rounded-2xl border border-white/[0.08] shadow-lg">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Active Sessions</span>
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+            </div>
+            <div id="statActiveTokens" class="text-3xl font-extrabold text-emerald-400">0</div>
+          </div>
+
+          <div class="bg-[#0c0d1a]/90 backdrop-blur-xl p-5 rounded-2xl border border-white/[0.08] shadow-lg">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Unused Tokens</span>
+              <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+              </div>
+            </div>
+            <div id="statUnusedTokens" class="text-3xl font-extrabold text-blue-400">0</div>
+          </div>
+
+          <div class="bg-[#0c0d1a]/90 backdrop-blur-xl p-5 rounded-2xl border border-white/[0.08] shadow-lg">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Status Posts</span>
+              <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+            </div>
+            <div id="statTotalBroadcasts" class="text-3xl font-extrabold text-white">0</div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Tokens Table -->
+        <div id="adminTabTokens" class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] shadow-xl overflow-hidden">
+          <!-- Table Controls -->
+          <div class="p-5 border-b border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="relative w-full sm:w-80">
+              <input
+                type="text"
+                id="tokenSearchInput"
+                oninput="renderAdminTokensTable()"
+                placeholder="Search token or user..."
+                class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-[#05050e] border border-white/[0.12] rounded-xl text-white placeholder-slate-500 focus:bg-[#070816] focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <select id="tokenFilterSelect" onchange="renderAdminTokensTable()" class="px-3 py-2 bg-[#05050e] border border-white/[0.12] rounded-xl text-xs sm:text-sm text-slate-300 focus:outline-none focus:border-indigo-500">
+                <option value="all">All Statuses</option>
+                <option value="unused">Unused Only</option>
+                <option value="active">Active Only</option>
+                <option value="revoked">Revoked Only</option>
+              </select>
+              <button onclick="resetDefaultTokens()" class="px-3 py-2 bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs font-medium rounded-xl border border-white/[0.08] transition-colors cursor-pointer">
+                Reset Demo Tokens
+              </button>
+            </div>
+          </div>
+
+          <!-- Tokens Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+              <thead class="bg-[#070814] border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                <tr>
+                  <th class="px-6 py-3.5">Token Code</th>
+                  <th class="px-6 py-3.5">Status</th>
+                  <th class="px-6 py-3.5">Assigned / Session</th>
+                  <th class="px-6 py-3.5">Created Date</th>
+                  <th class="px-6 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tokensTableBody" class="divide-y divide-white/[0.06]">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: System Logs -->
+        <div id="adminTabLogs" class="hidden bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] shadow-xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white">Real-Time Audit Log</h3>
+            <button onclick="clearSystemLogs()" class="text-xs text-red-400 hover:text-red-300 transition-colors cursor-pointer">Clear Logs</button>
+          </div>
+          <div id="systemLogsList" class="space-y-2 font-mono text-xs max-h-96 overflow-y-auto custom-scroll p-4 bg-[#05050b] text-emerald-400 rounded-xl border border-white/[0.06]">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: Admin Settings -->
+        <div id="adminTabSettings" class="hidden bg-[#0c0d1a]/90 backdrop-blur-xl rounded-2xl border border-white/[0.08] shadow-xl p-6 max-w-lg">
+          <h3 class="text-base font-bold text-white mb-4">Change Admin Credentials</h3>
+          <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Username</label>
+              <input type="text" id="adminNewUsername" required class="w-full px-3 py-2 text-sm bg-[#05050e] border border-white/[0.12] rounded-xl text-white focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">New Password</label>
+              <input type="password" id="adminNewPassword" required class="w-full px-3 py-2 text-sm bg-[#05050e] border border-white/[0.12] rounded-xl text-white focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+            </div>
+            <button type="submit" class="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl border border-indigo-400/30 shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all cursor-pointer">
+              Save Admin Password
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- VIEW C: USER DASHBOARD -->
+  <!-- ========================================== -->
+  <div id="viewUser" class="hidden flex-grow flex flex-col bg-[#05050A]">
+    <!-- User Navbar -->
+    <header class="w-full bg-[#070814]/90 backdrop-blur-xl border-b border-white/[0.08] sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold shadow-[0_0_15px_rgba(99,102,241,0.4)]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-white leading-none">UsmanStatus Portal</h1>
+            <span class="text-xs text-emerald-400 font-medium flex items-center gap-1.5 mt-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+              WhatsApp Gateway Connected
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden sm:flex items-center gap-2 bg-indigo-950/80 border border-indigo-500/30 px-3 py-1.5 rounded-xl text-xs font-mono text-indigo-300 font-semibold shadow-inner">
+            <span class="text-slate-400">Token:</span>
+            <span id="userTokenBadge">USMAN-100</span>
+          </div>
+          <button onclick="handleLogout()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-red-400 bg-red-950/30 hover:bg-red-900/50 border border-red-500/20 transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>Disconnect / Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- User Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 w-full flex-grow space-y-8">
+      <!-- Welcome Banner -->
+      <div class="bg-gradient-to-r from-indigo-950/90 via-purple-950/80 to-[#0c0d1e] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/[0.08] flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-medium mb-2 backdrop-blur-sm border border-indigo-400/20">
+            Active Verified License
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome, Broadcaster!</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
+            You are authenticated via Token <span id="userBannerToken" class="font-mono text-indigo-300 font-bold"></span>. You can now publish group statuses directly across all synced WhatsApp groups.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-black/40 px-4 py-3 rounded-2xl backdrop-blur-md border border-white/[0.08] text-xs relative z-10">
+          <div>
+            <div class="text-slate-400">Target Groups</div>
+            <div class="font-bold text-white text-sm">34 Connected Groups</div>
+          </div>
+          <div class="w-px h-8 bg-white/15"></div>
+          <div>
+            <div class="text-slate-400">DM Reports</div>
+            <div class="font-bold text-emerald-400 text-sm">Active (Instant)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Status Posting Studio & Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Functional Post Form -->
+        <div class="lg:col-span-7 bg-[#0c0d1a]/90 backdrop-blur-xl rounded-3xl border border-white/[0.08] p-6 sm:p-8 shadow-xl space-y-6">
+          <div class="border-b border-white/[0.08] pb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white tracking-tight">Post WhatsApp Status</h3>
+              <p class="text-xs text-slate-400">Create rich multimedia or styled text statuses.</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-semibold rounded-full border border-emerald-500/30 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Live Mode
+            </span>
+          </div>
+
+          <form id="whatsappStatusForm" onsubmit="handlePostStatus(event)" class="space-y-5">
+            <!-- Select Target Groups -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Select Target Broadcast</label>
+              <select id="statusTargetGroup" class="w-full px-4 py-3 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 font-medium">
+                <option value="all">Broadcast to All Groups (34 Groups)</option>
+                <option value="vip">VIP Announcement Groups Only (8 Groups)</option>
+                <option value="clients">Business Clients &amp; Partners (12 Groups)</option>
+                <option value="custom">Specific Custom JID (e.g. 120363028492049@g.us)</option>
+              </select>
+            </div>
+
+            <!-- Custom JID Input (Hidden by default unless selected) -->
+            <div id="customJidContainer" class="hidden">
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Custom WhatsApp Group JID</label>
+              <input type="text" id="customJidInput" placeholder="12036302837492837@g.us" class="w-full px-4 py-2.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white font-mono" />
+            </div>
+
+            <!-- Status Content Type Tabs -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Status Type</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setStatusType('text')" id="btnTypeStatusText" class="py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-600/20 text-indigo-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                  <span>✍️ Text Status</span>
+                </button>
+                <button type="button" onclick="setStatusType('image')" id="btnTypeStatusImage" class="py-2.5 px-3 rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 font-medium text-xs flex items-center justify-center gap-1.5 transition-all hover:text-white cursor-pointer">
+                  <span>🖼️ Image / Media</span>
+                </button>
+                <button type="button" onclick="setStatusType('audio')" id="btnTypeStatusAudio" class="py-2.5 px-3 rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 font-medium text-xs flex items-center justify-center gap-1.5 transition-all hover:text-white cursor-pointer">
+                  <span>🎙️ Voice Note</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 18 Background Colors Palette (Shown for text status) -->
+            <div id="colorPaletteSection" class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Background Color (18 Colors)</label>
+                <span id="selectedColorName" class="text-xs font-medium text-indigo-400">Royal Violet</span>
+              </div>
+              <!-- 18 Color Grid -->
+              <div class="grid grid-cols-9 sm:grid-cols-9 gap-2" id="colorGridContainer">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Media URL Field (Shown for image/audio status) -->
+            <div id="mediaUrlSection" class="hidden space-y-2">
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Media URL or File Link</label>
+              <input
+                type="url"
+                id="statusMediaUrl"
+                placeholder="https://images.unsplash.com/... or direct image link"
+                oninput="updateLivePreview()"
+                class="w-full px-4 py-3 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+              />
+              <div class="flex gap-2">
+                <button type="button" onclick="fillSampleImage('tech')" class="text-xs text-indigo-400 hover:underline cursor-pointer">Sample Tech Image</button>
+                <span class="text-slate-600">·</span>
+                <button type="button" onclick="fillSampleImage('business')" class="text-xs text-indigo-400 hover:underline cursor-pointer">Sample Promo Image</button>
+              </div>
+            </div>
+
+            <!-- Message Text -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="statusMessageText" class="text-xs font-bold text-slate-300 uppercase tracking-wider">Status Message / Caption</label>
+                <span id="charCounter" class="text-xs text-slate-400">0 / 700</span>
+              </div>
+              <textarea
+                id="statusMessageText"
+                rows="4"
+                required
+                oninput="updateLivePreview()"
+                placeholder="Type your WhatsApp status update here..."
+                class="w-full p-4 bg-[#05050e] border border-white/[0.12] rounded-2xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+              ></textarea>
+              <!-- Formatting toolbar -->
+              <div class="flex items-center gap-2 mt-2 text-xs text-slate-400">
+                <button type="button" onclick="insertEmoji('🔥')" class="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg cursor-pointer">🔥</button>
+                <button type="button" onclick="insertEmoji('🚀')" class="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg cursor-pointer">🚀</button>
+                <button type="button" onclick="insertEmoji('✨')" class="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg cursor-pointer">✨</button>
+                <button type="button" onclick="insertEmoji('📢')" class="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg cursor-pointer">📢</button>
+                <button type="button" onclick="insertEmoji('✅')" class="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg cursor-pointer">✅</button>
+                <span class="text-slate-700">|</span>
+                <button type="button" onclick="wrapText('*', '*')" class="px-2.5 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg font-bold text-slate-200 cursor-pointer">B</button>
+                <button type="button" onclick="wrapText('_', '_')" class="px-2.5 py-1 bg-white/[0.06] hover:bg-white/[0.12] rounded-lg italic text-slate-200 cursor-pointer">I</button>
+              </div>
+            </div>
+
+            <!-- Options Checkboxes -->
+            <div class="space-y-2 pt-2">
+              <label class="flex items-center gap-3 cursor-pointer text-xs text-slate-300 font-medium">
+                <input type="checkbox" id="chkDailyReport" checked class="w-4 h-4 text-indigo-600 rounded bg-[#05050e] border-white/[0.2] focus:ring-indigo-500" />
+                <span>Send instantaneous delivery confirmation report to my WhatsApp DM</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer text-xs text-slate-300 font-medium">
+                <input type="checkbox" id="chkAutoDelete" checked class="w-4 h-4 text-indigo-600 rounded bg-[#05050e] border-white/[0.2] focus:ring-indigo-500" />
+                <span>Auto-archive status report after standard 24 hours</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              id="postStatusSubmitBtn"
+              class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold py-4 px-6 rounded-2xl shadow-[0_0_25px_rgba(99,102,241,0.4)] border border-indigo-400/30 transition-all flex items-center justify-center gap-2 cursor-pointer text-base hover:scale-[1.01]"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span>Broadcast WhatsApp Status Now</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Mobile Device Live Preview -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="text-center mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Status Screen Preview</span>
+          </div>
+
+          <!-- Smartphone Shell Frame -->
+          <div class="w-[300px] sm:w-[320px] h-[560px] bg-[#020205] rounded-[40px] p-3 shadow-2xl border-4 border-slate-800/80 relative flex flex-col overflow-hidden shadow-[0_0_50px_rgba(99,102,241,0.2)]">
+            <!-- Dynamic Status Preview Screen Canvas -->
+            <div id="phonePreviewCanvas" class="w-full h-full rounded-[32px] overflow-hidden flex flex-col justify-between p-5 relative transition-colors duration-300 text-white" style="background-color: #6d28d9;">
+              
+              <!-- WhatsApp Status Topbar Overlay -->
+              <div class="relative z-10 space-y-2">
+                <!-- Progress Bar -->
+                <div class="w-full h-1 bg-white/30 rounded-full overflow-hidden">
+                  <div class="w-2/3 h-full bg-white rounded-full"></div>
+                </div>
+                <!-- Profile Header -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white/20 border border-white/40 flex items-center justify-center font-bold text-xs">
+                      UP
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white leading-tight">My Group Status</div>
+                      <div class="text-[10px] text-white/70">Just now · All Groups</div>
+                    </div>
+                  </div>
+                  <div class="text-white/80">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center Content Area -->
+              <div id="phonePreviewContent" class="my-auto relative z-10 text-center px-2">
+                <p id="phonePreviewText" class="text-xl font-bold text-white leading-relaxed break-words drop-shadow-md">
+                  Post text, image, video, and audio group statuses to all groups!
+                </p>
+                <div id="phonePreviewImageContainer" class="hidden mt-3 max-h-48 rounded-xl overflow-hidden border border-white/20">
+                  <img id="phonePreviewImg" src="" alt="Preview" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- WhatsApp Bottom Status Footer -->
+              <div class="relative z-10 text-center">
+                <div class="inline-flex items-center gap-1 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white/90 border border-white/10">
+                  <svg class="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <span>Broadcast Ready (34 Groups)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Broadcasts Table -->
+      <div class="bg-[#0c0d1a]/90 backdrop-blur-xl rounded-3xl border border-white/[0.08] p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-white tracking-tight">Broadcast History &amp; Analytics</h3>
+            <p class="text-xs text-slate-400">Live delivery metrics of status posts dispatched during this session.</p>
+          </div>
+          <button onclick="clearUserHistory()" class="text-xs text-slate-500 hover:text-slate-300 transition-colors cursor-pointer">Clear History</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+            <thead class="bg-[#05050e] text-[11px] uppercase tracking-wider text-slate-400 font-semibold border-b border-white/[0.08]">
+              <tr>
+                <th class="px-5 py-3">Timestamp</th>
+                <th class="px-5 py-3">Status Preview</th>
+                <th class="px-5 py-3">Target</th>
+                <th class="px-5 py-3">Groups Reached</th>
+                <th class="px-5 py-3">Delivery Rate</th>
+                <th class="px-5 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="userBroadcastHistoryBody" class="divide-y divide-white/[0.06]">
+              <!-- Injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALS -->
+  <!-- ========================================== -->
+
+  <!-- 1. Admin Login Modal -->
+  <div id="modalAdminLogin" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0c0d1e] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-white/[0.12] relative text-white">
+      <button onclick="closeModal('modalAdminLogin')" class="absolute top-5 right-5 text-slate-400 hover:text-white cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white tracking-tight">Admin Authentication</h3>
+          <p class="text-xs text-slate-400">Enter administrator credentials to manage tokens.</p>
+        </div>
+      </div>
+
+      <!-- Demo Credentials Helper Callout -->
+      <div class="p-3 bg-indigo-950/60 border border-indigo-500/30 rounded-xl mb-4 text-xs text-indigo-200 flex items-center justify-between">
+        <div>
+          <span class="font-semibold text-slate-300">Demo Login:</span> <code class="bg-[#05050e] px-1.5 py-0.5 rounded text-indigo-300 font-mono">admin</code> / <code class="bg-[#05050e] px-1.5 py-0.5 rounded text-indigo-300 font-mono">password123</code>
+        </div>
+        <button type="button" onclick="fillAdminDemo()" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded-lg font-medium hover:bg-indigo-500 cursor-pointer transition-colors shadow-sm">Autofill</button>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Username</label>
+          <input type="text" id="adminUsernameInput" required placeholder="admin" class="w-full px-3.5 py-2.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white placeholder-slate-500 focus:bg-[#080916] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white placeholder-slate-500 focus:bg-[#080916] focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+        </div>
+
+        <div id="adminLoginError" class="hidden text-xs text-red-400 bg-red-950/40 p-2.5 rounded-xl border border-red-500/30">
+          Invalid username or password.
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(99,102,241,0.35)] cursor-pointer">
+          Access Admin Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Generate New Token Modal -->
+  <div id="modalNewToken" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0c0d1e] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-white/[0.12] relative text-white">
+      <button onclick="closeModal('modalNewToken')" class="absolute top-5 right-5 text-slate-400 hover:text-white cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h3 class="text-xl font-bold text-white mb-1 tracking-tight">Generate Access Token</h3>
+      <p class="text-xs text-slate-400 mb-5">Create a single-use token code for WhatsApp broadcasters.</p>
+
+      <form onsubmit="handleGenerateToken(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Token Prefix / Format</label>
+          <select id="newTokenPrefix" class="w-full px-3.5 py-2.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+            <option value="USMAN">USMAN-XXXX (Standard)</option>
+            <option value="PRO">PRO-XXXX (Professional)</option>
+            <option value="VIP">VIP-XXXX (Enterprise)</option>
+            <option value="RANDOM">8-Char Alphanumeric</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Client Tag / Notes (Optional)</label>
+          <input type="text" id="newTokenNotes" placeholder="e.g. Marketing Dept, Usman Client 1" class="w-full px-3.5 py-2.5 bg-[#05050e] border border-white/[0.12] rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(99,102,241,0.35)] cursor-pointer">
+          Create &amp; Save Token
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Informational Modals (How It Works, Pricing, Docs, Support, etc.) -->
+  <div id="modalInfo" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0c0d1e] rounded-3xl max-w-xl w-full p-7 sm:p-8 shadow-2xl border border-white/[0.12] relative max-h-[85vh] overflow-y-auto custom-scroll text-white">
+      <button onclick="closeModal('modalInfo')" class="absolute top-5 right-5 text-slate-400 hover:text-white cursor-pointer transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="modalInfoContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: DATABASE SCHEMA & FULL LOGIC -->
+  <!-- ========================================== -->
+  <script>
+    // -------------------------------------------------------------
+    // Section 1: Database Schema & Initialization (localStorage)
+    // -------------------------------------------------------------
+    const DB_KEYS = {
+      ADMIN_CREDENTIALS: 'usmanstatus_adminCredentials',
+      ACCESS_TOKENS: 'usmanstatus_accessTokens',
+      ACTIVE_SESSION: 'usmanstatus_activeSession',
+      SYSTEM_LOGS: 'usmanstatus_systemLogs',
+      BROADCASTS: 'usmanstatus_broadcasts',
+    };
+
+    // 18 WhatsApp Status Background Colors
+    const STATUS_COLORS = [
+      { name: 'Royal Violet', hex: '#6d28d9' },
+      { name: 'Emerald Green', hex: '#059669' },
+      { name: 'Crimson Red', hex: '#dc2626' },
+      { name: 'Sunset Orange', hex: '#ea580c' },
+      { name: 'Midnight Navy', hex: '#1e3a8a' },
+      { name: 'Electric Blue', hex: '#2563eb' },
+      { name: 'Fuchsia Pink', hex: '#c026d3' },
+      { name: 'Pastel Lavender', hex: '#7c3aed' },
+      { name: 'Obsidian Black', hex: '#18181b' },
+      { name: 'Forest Green', hex: '#15803d' },
+      { name: 'Warm Coral', hex: '#f43f5e' },
+      { name: 'Berry Wine', hex: '#881337' },
+      { name: 'Teal Lagoon', hex: '#0d9488' },
+      { name: 'Chocolate Warm', hex: '#78350f' },
+      { name: 'Golden Amber', hex: '#d97706' },
+      { name: 'Slate Gray', hex: '#475569' },
+      { name: 'Vibrant Magenta', hex: '#9333ea' },
+      { name: 'Deep Indigo', hex: '#4338ca' }
+    ];
+
+    let selectedColor = STATUS_COLORS[0];
+    let currentStatusType = 'text';
+
+    function initDatabase() {
+      // 1. Admin Credentials
+      if (!localStorage.getItem(DB_KEYS.ADMIN_CREDENTIALS)) {
+        const defaultAdmin = { username: 'admin', password: 'password123' };
+        localStorage.setItem(DB_KEYS.ADMIN_CREDENTIALS, JSON.stringify(defaultAdmin));
+      }
+
+      // 2. Access Tokens
+      if (!localStorage.getItem(DB_KEYS.ACCESS_TOKENS)) {
+        const defaultTokens = [
+          { token: 'USMAN-100', status: 'active', usedBy: 'User_Demo100', createdAt: new Date().toISOString(), notes: 'Demo Active License' },
+          { token: 'PRO-200', status: 'unused', usedBy: null, createdAt: new Date().toISOString(), notes: 'Demo Unused License' },
+          { token: 'USMAN-300', status: 'unused', usedBy: null, createdAt: new Date().toISOString(), notes: 'Enterprise Tier' },
+          { token: 'VIP-777', status: 'unused', usedBy: null, createdAt: new Date().toISOString(), notes: 'VIP Broadcaster' },
+        ];
+        localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(defaultTokens));
+      }
+
+      // 3. Active Session
+      if (!localStorage.getItem(DB_KEYS.ACTIVE_SESSION)) {
+        localStorage.setItem(DB_KEYS.ACTIVE_SESSION, JSON.stringify(null));
+      }
+
+      // 4. System Logs
+      if (!localStorage.getItem(DB_KEYS.SYSTEM_LOGS)) {
+        const initialLogs = [
+          { time: new Date().toLocaleTimeString(), text: 'System initialized with default token pool.' },
+          { time: new Date().toLocaleTimeString(), text: 'WhatsApp Gateway cluster online (34 endpoints ready).' },
+        ];
+        localStorage.setItem(DB_KEYS.SYSTEM_LOGS, JSON.stringify(initialLogs));
+      }
+
+      // 5. Broadcasts History
+      if (!localStorage.getItem(DB_KEYS.BROADCASTS)) {
+        const defaultBroadcasts = [
+          {
+            id: 'BC-901',
+            timestamp: new Date(Date.now() - 3600000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            text: 'Welcome to UsmanStatus Pro! High-speed group status broadcasting is now active.',
+            target: 'All Groups (34)',
+            reached: '34 / 34',
+            rate: '100%',
+            status: 'Delivered'
+          }
+        ];
+        localStorage.setItem(DB_KEYS.BROADCASTS, JSON.stringify(defaultBroadcasts));
+      }
+    }
+
+    function addSystemLog(text) {
+      const logs = JSON.parse(localStorage.getItem(DB_KEYS.SYSTEM_LOGS) || '[]');
+      logs.unshift({ time: new Date().toLocaleTimeString(), text });
+      if (logs.length > 50) logs.pop();
+      localStorage.setItem(DB_KEYS.SYSTEM_LOGS, JSON.stringify(logs));
+      renderSystemLogs();
+    }
+
+    // -------------------------------------------------------------
+    // Section 2: SPA Navigation & Routing
+    // -------------------------------------------------------------
+    function navigateTo(viewName) {
+      const viewLanding = document.getElementById('viewLanding');
+      const viewAdmin = document.getElementById('viewAdmin');
+      const viewUser = document.getElementById('viewUser');
+
+      viewLanding.classList.add('hidden');
+      viewAdmin.classList.add('hidden');
+      viewUser.classList.add('hidden');
+
+      if (viewName === 'admin') {
+        viewAdmin.classList.remove('hidden');
+        renderAdminDashboard();
+      } else if (viewName === 'user') {
+        viewUser.classList.remove('hidden');
+        renderUserDashboard();
+      } else {
+        viewLanding.classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkActiveSession() {
+      try {
+        const session = JSON.parse(localStorage.getItem(DB_KEYS.ACTIVE_SESSION));
+        if (session && session.role === 'admin') {
+          navigateTo('admin');
+        } else if (session && session.role === 'user' && session.token) {
+          navigateTo('user');
+        } else {
+          navigateTo('landing');
+        }
+      } catch (e) {
+        navigateTo('landing');
+      }
+    }
+
+    function handleNavDashboardClick() {
+      const session = JSON.parse(localStorage.getItem(DB_KEYS.ACTIVE_SESSION));
+      if (session && session.role === 'admin') {
+        navigateTo('admin');
+      } else if (session && session.role === 'user') {
+        navigateTo('user');
+      } else {
+        openModal('modalAdminLogin');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Section 3: Authentication & Token Redemption
+    // -------------------------------------------------------------
+    function handleTokenRedeem(e) {
+      e.preventDefault();
+      const input = document.getElementById('accessTokenInput');
+      const tokenVal = input.value.trim().toUpperCase();
+      const errBanner = document.getElementById('tokenErrorBanner');
+      const errText = document.getElementById('tokenErrorText');
+
+      errBanner.classList.add('hidden');
+
+      if (!tokenVal) {
+        errBanner.classList.remove('hidden');
+        errText.textContent = 'Please enter an access token.';
+        return;
+      }
+
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      const tokenObj = tokens.find(t => t.token.toUpperCase() === tokenVal);
+
+      if (!tokenObj) {
+        errBanner.classList.remove('hidden');
+        errText.textContent = `Token "${tokenVal}" is invalid or does not exist in database.`;
+        addSystemLog(`Failed redemption attempt for unknown token: ${tokenVal}`);
+        return;
+      }
+
+      if (tokenObj.status === 'revoked') {
+        errBanner.classList.remove('hidden');
+        errText.textContent = `Token "${tokenVal}" has been revoked by the administrator.`;
+        addSystemLog(`Blocked attempt to redeem revoked token: ${tokenVal}`);
+        return;
+      }
+
+      // Mark token as active and set session
+      tokenObj.status = 'active';
+      tokenObj.usedBy = tokenObj.usedBy || `User_${tokenVal}`;
+      localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(tokens));
+
+      const newSession = { role: 'user', token: tokenObj.token, usedBy: tokenObj.usedBy };
+      localStorage.setItem(DB_KEYS.ACTIVE_SESSION, JSON.stringify(newSession));
+
+      addSystemLog(`Token ${tokenObj.token} successfully redeemed by ${tokenObj.usedBy}.`);
+      showToast(`Welcome! Token ${tokenObj.token} activated.`, 'success');
+
+      input.value = '';
+      navigateTo('user');
+    }
+
+    function pasteSampleToken() {
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      const unused = tokens.find(t => t.status === 'unused') || tokens[0];
+      if (unused) {
+        document.getElementById('accessTokenInput').value = unused.token;
+        showToast(`Pasted sample token: ${unused.token}`, 'info');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const usernameInput = document.getElementById('adminUsernameInput').value.trim();
+      const passwordInput = document.getElementById('adminPasswordInput').value.trim();
+      const errDiv = document.getElementById('adminLoginError');
+
+      const adminCreds = JSON.parse(localStorage.getItem(DB_KEYS.ADMIN_CREDENTIALS));
+
+      if (usernameInput === adminCreds.username && passwordInput === adminCreds.password) {
+        errDiv.classList.add('hidden');
+        localStorage.setItem(DB_KEYS.ACTIVE_SESSION, JSON.stringify({ role: 'admin' }));
+        closeModal('modalAdminLogin');
+        addSystemLog(`Admin signed in successfully.`);
+        showToast('Admin authenticated.', 'success');
+        navigateTo('admin');
+      } else {
+        errDiv.classList.remove('hidden');
+      }
+    }
+
+    function fillAdminDemo() {
+      document.getElementById('adminUsernameInput').value = 'admin';
+      document.getElementById('adminPasswordInput').value = 'password123';
+    }
+
+    function handleLogout() {
+      localStorage.setItem(DB_KEYS.ACTIVE_SESSION, JSON.stringify(null));
+      addSystemLog('Session terminated.');
+      showToast('Logged out successfully.', 'info');
+      navigateTo('landing');
+    }
+
+    // -------------------------------------------------------------
+    // Section 4: Admin Dashboard Logic
+    // -------------------------------------------------------------
+    function renderAdminDashboard() {
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      const broadcasts = JSON.parse(localStorage.getItem(DB_KEYS.BROADCASTS) || '[]');
+
+      // Update widgets
+      document.getElementById('statTotalTokens').textContent = tokens.length;
+      document.getElementById('statActiveTokens').textContent = tokens.filter(t => t.status === 'active').length;
+      document.getElementById('statUnusedTokens').textContent = tokens.filter(t => t.status === 'unused').length;
+      document.getElementById('statTotalBroadcasts').textContent = broadcasts.length;
+
+      renderAdminTokensTable();
+      renderSystemLogs();
+
+      // Pre-fill settings
+      const adminCreds = JSON.parse(localStorage.getItem(DB_KEYS.ADMIN_CREDENTIALS));
+      if (adminCreds) {
+        document.getElementById('adminNewUsername').value = adminCreds.username;
+      }
+    }
+
+    function setAdminTab(tab) {
+      document.getElementById('adminTabTokens').classList.add('hidden');
+      document.getElementById('adminTabLogs').classList.add('hidden');
+      document.getElementById('adminTabSettings').classList.add('hidden');
+
+      document.getElementById('adminTabTokensBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-colors';
+      document.getElementById('adminTabLogsBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-colors';
+      document.getElementById('adminTabSettingsBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition-colors';
+
+      if (tab === 'tokens') {
+        document.getElementById('adminTabTokens').classList.remove('hidden');
+        document.getElementById('adminTabTokensBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-brand-600/20 text-brand-400 font-medium transition-colors';
+        document.getElementById('adminViewTitle').textContent = 'Token Management';
+      } else if (tab === 'logs') {
+        document.getElementById('adminTabLogs').classList.remove('hidden');
+        document.getElementById('adminTabLogsBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-brand-600/20 text-brand-400 font-medium transition-colors';
+        document.getElementById('adminViewTitle').textContent = 'System Audit Logs';
+      } else if (tab === 'settings') {
+        document.getElementById('adminTabSettings').classList.remove('hidden');
+        document.getElementById('adminTabSettingsBtn').className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-brand-600/20 text-brand-400 font-medium transition-colors';
+        document.getElementById('adminViewTitle').textContent = 'Admin Credentials';
+      }
+    }
+
+    function renderAdminTokensTable() {
+      const search = (document.getElementById('tokenSearchInput').value || '').toLowerCase();
+      const filter = document.getElementById('tokenFilterSelect').value;
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+
+      const tbody = document.getElementById('tokensTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = tokens.filter(t => {
+        const matchesSearch = t.token.toLowerCase().includes(search) || (t.usedBy && t.usedBy.toLowerCase().includes(search)) || (t.notes && t.notes.toLowerCase().includes(search));
+        const matchesFilter = filter === 'all' || t.status === filter;
+        return matchesSearch && matchesFilter;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-500 text-xs">No tokens match your search criteria.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(t => {
+        let badgeClass = 'bg-blue-500/10 text-blue-400 border border-blue-500/30';
+        if (t.status === 'active') badgeClass = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+        if (t.status === 'revoked') badgeClass = 'bg-red-500/10 text-red-400 border border-red-500/30';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.03] transition-colors';
+        tr.innerHTML = `
+          <td class="px-6 py-4 font-mono font-bold text-white flex items-center gap-2">
+            <span>${t.token}</span>
+            <button onclick="copyToClipboard('${t.token}')" title="Copy Token" class="text-slate-400 hover:text-indigo-400 cursor-pointer transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </td>
+          <td class="px-6 py-4">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${badgeClass}">
+              ${t.status}
+            </span>
+          </td>
+          <td class="px-6 py-4 text-xs text-slate-300">
+            ${t.usedBy ? `<span class="font-medium text-white">${t.usedBy}</span>` : '<span class="text-slate-500">Unassigned</span>'}
+            ${t.notes ? `<div class="text-[11px] text-slate-400">${t.notes}</div>` : ''}
+          </td>
+          <td class="px-6 py-4 text-xs text-slate-400">
+            ${t.createdAt ? new Date(t.createdAt).toLocaleDateString() : 'Today'}
+          </td>
+          <td class="px-6 py-4 text-right space-x-2">
+            ${t.status !== 'revoked' ? `
+              <button onclick="revokeToken('${t.token}')" class="text-xs font-medium text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                Revoke
+              </button>
+            ` : `
+              <button onclick="reactivateToken('${t.token}')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                Activate
+              </button>
+            `}
+            <button onclick="deleteToken('${t.token}')" class="text-xs font-medium text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+              Delete
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleGenerateToken(e) {
+      e.preventDefault();
+      const prefix = document.getElementById('newTokenPrefix').value;
+      const notes = document.getElementById('newTokenNotes').value.trim();
+
+      let tokenCode = '';
+      if (prefix === 'RANDOM') {
+        tokenCode = Math.random().toString(36).substring(2, 10).toUpperCase();
+      } else {
+        const rand = Math.floor(100 + Math.random() * 900);
+        tokenCode = `${prefix}-${rand}`;
+      }
+
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      tokens.unshift({
+        token: tokenCode,
+        status: 'unused',
+        usedBy: null,
+        createdAt: new Date().toISOString(),
+        notes: notes || 'Generated from Admin'
+      });
+
+      localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(tokens));
+      addSystemLog(`Generated new token: ${tokenCode}`);
+      showToast(`Token ${tokenCode} created!`, 'success');
+
+      closeModal('modalNewToken');
+      renderAdminDashboard();
+    }
+
+    function revokeToken(tokenCode) {
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      const token = tokens.find(t => t.token === tokenCode);
+      if (token) {
+        token.status = 'revoked';
+        localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(tokens));
+        addSystemLog(`Token ${tokenCode} was REVOKED.`);
+        showToast(`Token ${tokenCode} revoked.`, 'info');
+        renderAdminDashboard();
+      }
+    }
+
+    function reactivateToken(tokenCode) {
+      const tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      const token = tokens.find(t => t.token === tokenCode);
+      if (token) {
+        token.status = 'unused';
+        token.usedBy = null;
+        localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(tokens));
+        addSystemLog(`Token ${tokenCode} reactivated to unused state.`);
+        showToast(`Token ${tokenCode} reactivated.`, 'success');
+        renderAdminDashboard();
+      }
+    }
+
+    function deleteToken(tokenCode) {
+      if (!confirm(`Are you sure you want to permanently delete token ${tokenCode}?`)) return;
+      let tokens = JSON.parse(localStorage.getItem(DB_KEYS.ACCESS_TOKENS) || '[]');
+      tokens = tokens.filter(t => t.token !== tokenCode);
+      localStorage.setItem(DB_KEYS.ACCESS_TOKENS, JSON.stringify(tokens));
+      addSystemLog(`Token ${tokenCode} permanently deleted.`);
+      showToast(`Token deleted.`, 'info');
+      renderAdminDashboard();
+    }
+
+    function resetDefaultTokens() {
+      localStorage.removeItem(DB_KEYS.ACCESS_TOKENS);
+      initDatabase();
+      renderAdminDashboard();
+      showToast('Tokens reset to factory default demo list.', 'success');
+    }
+
+    function renderSystemLogs() {
+      const logs = JSON.parse(localStorage.getItem(DB_KEYS.SYSTEM_LOGS) || '[]');
+      const container = document.getElementById('systemLogsList');
+      if (!container) return;
+      container.innerHTML = logs.map(l => `
+        <div class="flex items-start gap-2 border-b border-slate-800/60 pb-1">
+          <span class="text-slate-500 shrink-0">[${l.time}]</span>
+          <span>${l.text}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearSystemLogs() {
+      localStorage.setItem(DB_KEYS.SYSTEM_LOGS, JSON.stringify([]));
+      renderSystemLogs();
+      showToast('Audit logs cleared.', 'info');
+    }
+
+    function handleUpdateAdminCredentials(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminNewUsername').value.trim();
+      const p = document.getElementById('adminNewPassword').value.trim();
+      if (!u || !p) return;
+      localStorage.setItem(DB_KEYS.ADMIN_CREDENTIALS, JSON.stringify({ username: u, password: p }));
+      addSystemLog('Admin password updated.');
+      showToast('Admin credentials updated successfully.', 'success');
+    }
+
+    // -------------------------------------------------------------
+    // Section 5: User Dashboard Logic (Status Composer & Broadcasts)
+    // -------------------------------------------------------------
+    function renderUserDashboard() {
+      const session = JSON.parse(localStorage.getItem(DB_KEYS.ACTIVE_SESSION));
+      if (!session || !session.token) {
+        navigateTo('landing');
+        return;
+      }
+
+      document.getElementById('userTokenBadge').textContent = session.token;
+      document.getElementById('userBannerToken').textContent = session.token;
+
+      renderColorGrid();
+      renderUserBroadcasts();
+      updateLivePreview();
+    }
+
+    function renderColorGrid() {
+      const container = document.getElementById('colorGridContainer');
+      container.innerHTML = STATUS_COLORS.map((c, index) => `
+        <button
+          type="button"
+          onclick="selectStatusColor(${index})"
+          title="${c.name}"
+          class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 transition-all transform hover:scale-110 ${selectedColor.hex === c.hex ? 'border-white ring-2 ring-brand-500 scale-105' : 'border-transparent'}"
+          style="background-color: ${c.hex};"
+        ></button>
+      `).join('');
+    }
+
+    function selectStatusColor(index) {
+      selectedColor = STATUS_COLORS[index];
+      document.getElementById('selectedColorName').textContent = selectedColor.name;
+      renderColorGrid();
+      updateLivePreview();
+    }
+
+    function setStatusType(type) {
+      currentStatusType = type;
+      const btnText = document.getElementById('btnTypeStatusText');
+      const btnImg = document.getElementById('btnTypeStatusImage');
+      const btnAudio = document.getElementById('btnTypeStatusAudio');
+      const colorSec = document.getElementById('colorPaletteSection');
+      const mediaSec = document.getElementById('mediaUrlSection');
+
+      btnText.className = 'py-2.5 px-3 rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 font-medium text-xs flex items-center justify-center gap-1.5 transition-all hover:text-white cursor-pointer';
+      btnImg.className = 'py-2.5 px-3 rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 font-medium text-xs flex items-center justify-center gap-1.5 transition-all hover:text-white cursor-pointer';
+      btnAudio.className = 'py-2.5 px-3 rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 font-medium text-xs flex items-center justify-center gap-1.5 transition-all hover:text-white cursor-pointer';
+
+      if (type === 'text') {
+        btnText.className = 'py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-600/20 text-indigo-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-inner';
+        colorSec.classList.remove('hidden');
+        mediaSec.classList.add('hidden');
+      } else if (type === 'image') {
+        btnImg.className = 'py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-600/20 text-indigo-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-inner';
+        colorSec.classList.add('hidden');
+        mediaSec.classList.remove('hidden');
+      } else {
+        btnAudio.className = 'py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-600/20 text-indigo-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-inner';
+        colorSec.classList.remove('hidden');
+        mediaSec.classList.add('hidden');
+      }
+
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const text = document.getElementById('statusMessageText').value;
+      const mediaUrl = document.getElementById('statusMediaUrl').value.trim();
+      const canvas = document.getElementById('phonePreviewCanvas');
+      const previewText = document.getElementById('phonePreviewText');
+      const imgContainer = document.getElementById('phonePreviewImageContainer');
+      const img = document.getElementById('phonePreviewImg');
+      const charCounter = document.getElementById('charCounter');
+
+      charCounter.textContent = `${text.length} / 700`;
+
+      if (currentStatusType === 'image' && mediaUrl) {
+        canvas.style.backgroundColor = '#0f172a';
+        imgContainer.classList.remove('hidden');
+        img.src = mediaUrl;
+        previewText.textContent = text || 'Caption will appear here...';
+        previewText.className = 'text-xs text-white/90 bg-black/50 p-2 rounded-lg mt-2';
+      } else {
+        canvas.style.backgroundColor = selectedColor.hex;
+        imgContainer.classList.add('hidden');
+        previewText.className = 'text-xl font-bold text-white leading-relaxed break-words drop-shadow-md';
+        previewText.textContent = text || 'Type your status message to preview...';
+      }
+    }
+
+    function insertEmoji(emoji) {
+      const textarea = document.getElementById('statusMessageText');
+      textarea.value += emoji;
+      updateLivePreview();
+    }
+
+    function wrapText(prefix, suffix) {
+      const textarea = document.getElementById('statusMessageText');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const sel = textarea.value.substring(start, end);
+      textarea.value = textarea.value.substring(0, start) + prefix + (sel || 'text') + suffix + textarea.value.substring(end);
+      updateLivePreview();
+    }
+
+    function fillSampleImage(kind) {
+      const input = document.getElementById('statusMediaUrl');
+      if (kind === 'tech') {
+        input.value = 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop';
+      } else {
+        input.value = 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&auto=format&fit=crop';
+      }
+      updateLivePreview();
+    }
+
+    document.getElementById('statusTargetGroup')?.addEventListener('change', function(e) {
+      const customDiv = document.getElementById('customJidContainer');
+      if (e.target.value === 'custom') {
+        customDiv.classList.remove('hidden');
+      } else {
+        customDiv.classList.add('hidden');
+      }
+    });
+
+    function handlePostStatus(e) {
+      e.preventDefault();
+      const session = JSON.parse(localStorage.getItem(DB_KEYS.ACTIVE_SESSION));
+      const text = document.getElementById('statusMessageText').value.trim();
+      const targetSelect = document.getElementById('statusTargetGroup').value;
+      const customJid = document.getElementById('customJidInput').value.trim();
+      const submitBtn = document.getElementById('postStatusSubmitBtn');
+
+      let targetLabel = 'All Groups (34)';
+      let groupsCount = '34 / 34';
+      if (targetSelect === 'vip') { targetLabel = 'VIP Groups (8)'; groupsCount = '8 / 8'; }
+      if (targetSelect === 'clients') { targetLabel = 'Clients (12)'; groupsCount = '12 / 12'; }
+      if (targetSelect === 'custom') { targetLabel = customJid || 'Custom JID'; groupsCount = '1 / 1'; }
+
+      // Button loading animation
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <span>Broadcasting across WhatsApp Gateway...</span>
+      `;
+
+      setTimeout(() => {
+        const broadcasts = JSON.parse(localStorage.getItem(DB_KEYS.BROADCASTS) || '[]');
+        const newPost = {
+          id: `BC-${Math.floor(100 + Math.random() * 900)}`,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: text,
+          target: targetLabel,
+          reached: groupsCount,
+          rate: '100%',
+          status: 'Delivered',
+          token: session?.token || 'ANON'
+        };
+
+        broadcasts.unshift(newPost);
+        localStorage.setItem(DB_KEYS.BROADCASTS, JSON.stringify(broadcasts));
+
+        addSystemLog(`Broadcast ${newPost.id} dispatched by ${session?.token} to ${targetLabel}.`);
+        showToast(`WhatsApp Status successfully posted to ${targetLabel}!`, 'success');
+
+        // Reset form
+        document.getElementById('statusMessageText').value = '';
+        document.getElementById('statusMediaUrl').value = '';
+        updateLivePreview();
+        renderUserBroadcasts();
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          <span>Broadcast WhatsApp Status Now</span>
+        `;
+      }, 1000);
+    }
+
+    function renderUserBroadcasts() {
+      const broadcasts = JSON.parse(localStorage.getItem(DB_KEYS.BROADCASTS) || '[]');
+      const tbody = document.getElementById('userBroadcastHistoryBody');
+      if (!tbody) return;
+
+      if (broadcasts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-6 text-center text-slate-500 text-xs">No status updates published yet. Create your first post above!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = broadcasts.map(b => `
+        <tr class="hover:bg-white/[0.03] transition-colors">
+          <td class="px-5 py-3.5 font-mono text-slate-400 text-xs">${b.timestamp}</td>
+          <td class="px-5 py-3.5 font-medium text-white max-w-xs truncate">${b.text}</td>
+          <td class="px-5 py-3.5 text-xs text-slate-300">${b.target}</td>
+          <td class="px-5 py-3.5 text-xs font-semibold text-indigo-300">${b.reached}</td>
+          <td class="px-5 py-3.5">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ${b.rate}
+            </span>
+          </td>
+          <td class="px-5 py-3.5">
+            <span class="inline-flex items-center gap-1 text-emerald-400 text-xs font-medium">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              ${b.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function clearUserHistory() {
+      localStorage.setItem(DB_KEYS.BROADCASTS, JSON.stringify([]));
+      renderUserBroadcasts();
+      showToast('Broadcast history cleared.', 'info');
+    }
+
+    // -------------------------------------------------------------
+    // Section 6: UI Utilities & Modals
+    // -------------------------------------------------------------
+    function openModal(modalId) {
+      if (modalId === 'modalAdminLogin') {
+        document.getElementById('modalAdminLogin').classList.remove('hidden');
+      } else if (modalId === 'modalNewToken') {
+        document.getElementById('modalNewToken').classList.remove('hidden');
+      } else {
+        const infoModal = document.getElementById('modalInfo');
+        const content = document.getElementById('modalInfoContent');
+        infoModal.classList.remove('hidden');
+
+        if (modalId === 'modalHowItWorks') {
+          content.innerHTML = `
+            <h3 class="text-xl font-bold text-white mb-2 tracking-tight">How UsmanStatus Pro Works</h3>
+            <p class="text-slate-400 text-sm mb-4">A simple 3-step session-based workflow:</p>
+            <div class="space-y-3 text-sm text-slate-300">
+              <div class="p-3.5 bg-white/[0.04] rounded-2xl border border-white/[0.08]">
+                <span class="font-bold text-indigo-400">1. Obtain Token:</span> Get a unique access token from your administrator.
+              </div>
+              <div class="p-3.5 bg-white/[0.04] rounded-2xl border border-white/[0.08]">
+                <span class="font-bold text-indigo-400">2. Instant Session:</span> Redeem the token to launch your live broadcasting portal.
+              </div>
+              <div class="p-3.5 bg-white/[0.04] rounded-2xl border border-white/[0.08]">
+                <span class="font-bold text-indigo-400">3. Direct Status Delivery:</span> Broadcast text, 18 background colors, images, and voice statuses to all your groups.
+              </div>
+            </div>
+          `;
+        } else if (modalId === 'modalPricing') {
+          content.innerHTML = `
+            <h3 class="text-xl font-bold text-white mb-2 tracking-tight">Token Licenses &amp; Plans</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-sm">
+              <div class="border border-white/[0.08] bg-white/[0.02] p-5 rounded-2xl">
+                <h4 class="font-bold text-white">Standard Broadcaster</h4>
+                <div class="text-2xl font-extrabold text-indigo-400 my-2">$19<span class="text-xs text-slate-400 font-normal"> / token</span></div>
+                <p class="text-xs text-slate-400">Up to 50 WhatsApp Groups, Text &amp; 18 Background Colors.</p>
+              </div>
+              <div class="border border-indigo-500/40 bg-indigo-950/40 p-5 rounded-2xl relative shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+                <span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 bg-indigo-500 text-white rounded-full">POPULAR</span>
+                <h4 class="font-bold text-white">Enterprise Pro</h4>
+                <div class="text-2xl font-extrabold text-indigo-400 my-2">$49<span class="text-xs text-slate-400 font-normal"> / token</span></div>
+                <p class="text-xs text-slate-300">Unlimited Groups, Full Media (HD Video/Audio), Priority Gateway.</p>
+              </div>
+            </div>
+          `;
+        } else if (modalId === 'modalDocs' || modalId === 'modalGuides') {
+          content.innerHTML = `
+            <h3 class="text-xl font-bold text-white mb-2 tracking-tight">WhatsApp Gateway Documentation</h3>
+            <p class="text-slate-400 text-sm mb-4">API endpoints and JID group resolution guides.</p>
+            <pre class="bg-[#05050e] border border-white/[0.1] text-emerald-400 p-4 rounded-xl text-xs font-mono overflow-x-auto">POST /api/v1/broadcast/status\nHeaders: { "Authorization": "Bearer USMAN-100" }\nBody: { "type": "text", "bg": "#6d28d9", "text": "Hello Groups!" }</pre>
+          `;
+        } else {
+          content.innerHTML = `
+            <h3 class="text-xl font-bold text-white mb-2 tracking-tight">UsmanStatus Pro Support</h3>
+            <p class="text-slate-400 text-sm mb-4">Need a new token or technical support with your WhatsApp group status integration?</p>
+            <p class="text-sm font-mono text-indigo-300 bg-indigo-950/60 border border-indigo-500/30 p-3.5 rounded-xl">Contact: support@usmanstatuspro.com</p>
+          `;
+        }
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      let bg = 'bg-slate-900 text-white';
+      if (type === 'success') bg = 'bg-emerald-600 text-white';
+      if (type === 'error') bg = 'bg-red-600 text-white';
+
+      toast.className = `${bg} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copied "${text}" to clipboard!`, 'info');
+      }).catch(() => {
+        showToast(`Token: ${text}`, 'info');
+      });
+    }
+
+    // Initialize database and session on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initDatabase();
+      checkActiveSession();
+    });
+  </script>
+</body>
+</html>
